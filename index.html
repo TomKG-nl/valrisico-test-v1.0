@@ -6,9 +6,9 @@
   <title>Valrisico test</title>
   <style>
     :root {
-      --purple-darkest: #2e1065;
-      --purple-deep: #4c1d95;
-      --purple-mid: #5b21b6;
+      --purple-top: #4c1d95;
+      --purple-mid: #6d28d9;
+      --purple-low: #7c3aed;
       --aqua: #06b6d4;
       --ink: #0f172a;
       --muted: #475569;
@@ -24,14 +24,14 @@
 
     html {
       min-height: 100%;
-      background: linear-gradient(180deg, var(--purple-darkest) 0%, var(--purple-deep) 42%, var(--purple-mid) 68%, var(--aqua) 100%);
+      background: linear-gradient(180deg, var(--purple-top) 0%, var(--purple-mid) 44%, var(--purple-low) 68%, var(--aqua) 100%);
       background-attachment: fixed;
     }
 
     body {
       min-height: 100vh;
       font-family: 'Segoe UI', system-ui, -apple-system, Arial, sans-serif;
-      background: linear-gradient(180deg, var(--purple-darkest) 0%, var(--purple-deep) 42%, var(--purple-mid) 68%, var(--aqua) 100%);
+      background: linear-gradient(180deg, var(--purple-top) 0%, var(--purple-mid) 44%, var(--purple-low) 68%, var(--aqua) 100%);
       background-attachment: fixed;
       color: var(--ink);
       display: flex;
@@ -55,7 +55,7 @@
       background: var(--surface);
       border-radius: 26px;
       padding: 34px 26px;
-      box-shadow: 0 24px 60px rgba(15, 23, 42, 0.34);
+      box-shadow: 0 24px 60px rgba(15, 23, 42, 0.3);
       border: 1px solid rgba(255, 255, 255, 0.65);
       animation: cardEnter 0.38s cubic-bezier(0.22, 1, 0.36, 1);
     }
@@ -84,8 +84,8 @@
 
     .badge {
       display: inline-block;
-      background: linear-gradient(90deg, rgba(46, 16, 101, 0.14), rgba(6, 182, 212, 0.18));
-      color: var(--purple-darkest);
+      background: linear-gradient(90deg, rgba(109, 40, 217, 0.14), rgba(6, 182, 212, 0.18));
+      color: var(--purple-top);
       font-weight: 700;
       font-size: 0.95rem;
       padding: 7px 14px;
@@ -110,7 +110,7 @@
 
     .info-box {
       background: #f8fafc;
-      border-left: 5px solid var(--purple-deep);
+      border-left: 5px solid var(--purple-mid);
       border-radius: 14px;
       padding: 16px 18px;
       margin-bottom: 26px;
@@ -144,7 +144,7 @@
     .progress-fill {
       height: 100%;
       width: 0%;
-      background: linear-gradient(90deg, var(--purple-deep), var(--aqua));
+      background: linear-gradient(90deg, var(--purple-mid), var(--aqua));
       border-radius: 999px;
       transition: width 0.4s cubic-bezier(0.22, 1, 0.36, 1);
     }
@@ -190,10 +190,10 @@
     }
 
     .option-btn:hover {
-      border-color: var(--purple-deep);
+      border-color: var(--purple-mid);
       background: #faf5ff;
       transform: translateY(-2px);
-      box-shadow: 0 8px 20px rgba(46, 16, 101, 0.12);
+      box-shadow: 0 8px 20px rgba(109, 40, 217, 0.12);
     }
 
     .option-btn:focus-visible {
@@ -202,9 +202,9 @@
     }
 
     .option-btn.selected {
-      border-color: var(--purple-darkest);
-      background: linear-gradient(135deg, rgba(46, 16, 101, 0.11), rgba(6, 182, 212, 0.15));
-      box-shadow: 0 8px 22px rgba(46, 16, 101, 0.18);
+      border-color: var(--purple-top);
+      background: linear-gradient(135deg, rgba(109, 40, 217, 0.11), rgba(6, 182, 212, 0.15));
+      box-shadow: 0 8px 22px rgba(109, 40, 217, 0.18);
     }
 
     .check-box {
@@ -228,8 +228,8 @@
     }
 
     .option-btn.selected .check-box {
-      background: linear-gradient(135deg, var(--purple-darkest), var(--aqua));
-      border-color: var(--purple-darkest);
+      background: linear-gradient(135deg, var(--purple-mid), var(--aqua));
+      border-color: var(--purple-top);
     }
 
     .extra-panel {
@@ -263,38 +263,8 @@
 
     .text-input:focus {
       outline: none;
-      border-color: var(--purple-deep);
-      box-shadow: 0 0 0 3px rgba(76, 29, 149, 0.16);
-    }
-
-    .sub-options {
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
-    }
-
-    .sub-option-btn {
-      width: 100%;
-      text-align: left;
-      padding: 15px 18px;
-      font-size: 1.12rem;
-      font-weight: 600;
-      border-radius: 14px;
-      border: 2px solid #cbd5e1;
-      background: #ffffff;
-      color: var(--ink);
-      cursor: pointer;
-      transition: all 0.16s ease;
-    }
-
-    .sub-option-btn:hover {
-      border-color: var(--aqua);
-      background: #ecfeff;
-    }
-
-    .sub-option-btn.selected {
-      border-color: var(--purple-darkest);
-      background: rgba(6, 182, 212, 0.18);
+      border-color: var(--purple-mid);
+      box-shadow: 0 0 0 3px rgba(109, 40, 217, 0.16);
     }
 
     .nav-actions {
@@ -310,17 +280,17 @@
       font-size: 1.25rem;
       font-weight: 700;
       color: #ffffff;
-      background: linear-gradient(90deg, var(--purple-darkest), var(--purple-deep));
+      background: linear-gradient(90deg, var(--purple-top), var(--purple-mid));
       border: none;
       border-radius: 16px;
       cursor: pointer;
-      box-shadow: 0 10px 24px rgba(46, 16, 101, 0.32);
+      box-shadow: 0 10px 24px rgba(76, 29, 149, 0.3);
       transition: transform 0.16s ease, filter 0.16s ease;
     }
 
     .primary-btn:hover {
       transform: translateY(-2px);
-      filter: brightness(1.08);
+      filter: brightness(1.07);
     }
 
     .primary-btn:active {
@@ -445,17 +415,6 @@
         <input type="text" id="other4-input" class="text-input" placeholder="Typ hier uw antwoord..." />
       </div>
 
-      <!-- Vervolgvraag 5B bij slechtziendheid (vraag 5) -->
-      <div class="extra-panel" id="opticien-panel" style="display: none;">
-        <label>Hoe lang geleden bent u bij de opticien geweest?</label>
-        <div class="sub-options" id="opticien-options">
-          <button type="button" class="sub-option-btn" data-points="1">Minder dan 6 maanden geleden</button>
-          <button type="button" class="sub-option-btn" data-points="1.5">Ongeveer één jaar</button>
-          <button type="button" class="sub-option-btn" data-points="2">Ongeveer twee jaar</button>
-          <button type="button" class="sub-option-btn" data-points="3">Meer dan twee jaar</button>
-        </div>
-      </div>
-
       <!-- Typvak voor andere medicatie bij vraag 6 -->
       <div class="extra-panel" id="other6-panel" style="display: none;">
         <label for="other6-input">Welke andere soort medicatie gebruikt u?</label>
@@ -472,15 +431,16 @@
     <section class="card result-screen" id="result-screen" style="display: none;">
       <p class="result-intro">Uw uitkomst op basis van deze vragenlijst is:</p>
       <div class="result-badge" id="result-badge">laag</div>
-      <button type="button" class="primary-btn" id="restart-btn">Vragenlijst opnieuw invullen</button>
+      <button type="button" class="primary-btn" id="restart-btn">Opnieuw invullen</button>
     </section>
   </div>
 
   <script>
-    const questions = [
+    const baseQuestions = [
       {
-        id: 1,
+        id: "q1",
         singleChoice: true,
+        multiHint: false,
         title: "Hoe oud bent u?",
         options: [
           { id: "age_younger", label: "Jonger dan 55 jaar", points: 0 },
@@ -491,8 +451,9 @@
         ]
       },
       {
-        id: 2,
+        id: "q2",
         singleChoice: true,
+        multiHint: false,
         title: "Hoeveel maanden terug bent u ongeveer gevallen?",
         options: [
           { id: "never_fell_m", label: "Ik ben nog nooit gevallen", points: 0 },
@@ -503,8 +464,9 @@
         ]
       },
       {
-        id: 3,
+        id: "q3",
         singleChoice: true,
+        multiHint: false,
         title: "Hoe vaak bent u in de afgelopen 12 maanden gevallen?",
         options: [
           { id: "f_0", label: "0 keer (niet gevallen)", points: 0 },
@@ -514,8 +476,9 @@
         ]
       },
       {
-        id: 4,
+        id: "q4",
         singleChoice: false,
+        multiHint: true,
         title: "Heeft u aan de val nog blessures overgehouden?",
         options: [
           { id: "inj_never", label: "Ik ben nog nooit gevallen", points: 0 },
@@ -527,8 +490,9 @@
         ]
       },
       {
-        id: 5,
+        id: "q5",
         singleChoice: false,
+        multiHint: true,
         title: "Heeft u nog langdurige klachten?",
         options: [
           { id: "comp_vision", label: "Slechtziendheid (bril/lenzen)", points: 0, isVision: true },
@@ -541,8 +505,21 @@
         ]
       },
       {
-        id: 6,
+        id: "q5b",
+        singleChoice: true,
+        multiHint: false,
+        title: "Hoe lang geleden bent u bij de opticien geweest?",
+        options: [
+          { id: "opt_6m", label: "Minder dan 6 maanden geleden", points: 1 },
+          { id: "opt_1y", label: "Ongeveer één jaar", points: 1.5 },
+          { id: "opt_2y", label: "Ongeveer twee jaar", points: 2 },
+          { id: "opt_2y_plus", label: "Meer dan twee jaar", points: 3 }
+        ]
+      },
+      {
+        id: "q6",
         singleChoice: false,
+        multiHint: true,
         title: "Neemt u medicatie?",
         options: [
           { id: "med_none", label: "Nee, ik neem geen medicatie", points: 0 },
@@ -556,11 +533,11 @@
       }
     ];
 
-    let currentIndex = 0;
-    let selectedByQuestion = questions.map(() => []);
+    let selectionsMap = {};
     let other4Text = "";
     let other6Text = "";
-    let opticienPoints = null;
+    let activeQuestions = [];
+    let currentIndex = 0;
 
     const introScreen = document.getElementById("intro-screen");
     const quizScreen = document.getElementById("quiz-screen");
@@ -576,8 +553,6 @@
 
     const other4Panel = document.getElementById("other4-panel");
     const other4Input = document.getElementById("other4-input");
-    const opticienPanel = document.getElementById("opticien-panel");
-    const opticienButtons = Array.from(document.querySelectorAll(".sub-option-btn"));
     const other6Panel = document.getElementById("other6-panel");
     const other6Input = document.getElementById("other6-input");
 
@@ -586,37 +561,63 @@
     const resultBadge = document.getElementById("result-badge");
     const restartBtn = document.getElementById("restart-btn");
 
-    startBtn.addEventListener("click", () => {
-      introScreen.style.display = "none";
-      quizScreen.style.display = "block";
+    function resetState() {
+      selectionsMap = {};
+      baseQuestions.forEach((q) => {
+        selectionsMap[q.id] = [];
+      });
+      other4Text = "";
+      other6Text = "";
+      other4Input.value = "";
+      other6Input.value = "";
+      rebuildActiveQuestions(null);
       currentIndex = 0;
+    }
+
+    function rebuildActiveQuestions(keepQuestionId) {
+      const q5Selected = selectionsMap["q5"] || [];
+      const includeQ5b = q5Selected.includes("comp_vision");
+
+      activeQuestions = baseQuestions.filter((q) => {
+        if (q.id === "q5b") {
+          return includeQ5b;
+        }
+        return true;
+      });
+
+      if (keepQuestionId) {
+        const idx = activeQuestions.findIndex((q) => q.id === keepQuestionId);
+        if (idx !== -1) {
+          currentIndex = idx;
+        } else if (currentIndex >= activeQuestions.length) {
+          currentIndex = Math.max(0, activeQuestions.length - 1);
+        }
+      }
+    }
+
+    startBtn.addEventListener("click", () => {
+      resetState();
+      introScreen.style.display = "none";
+      resultScreen.style.display = "none";
+      quizScreen.style.display = "block";
       renderQuestion();
+      window.scrollTo({ top: 0, behavior: "smooth" });
     });
 
     function syncExtraPanels(q) {
-      const chosen = selectedByQuestion[currentIndex];
+      const chosen = selectionsMap[q.id] || [];
 
-      const hasOther4 = q.id === 4 && chosen.includes("inj_other");
+      const hasOther4 = q.id === "q4" && chosen.includes("inj_other");
       other4Panel.style.display = hasOther4 ? "block" : "none";
       other4Input.value = other4Text;
 
-      const hasVision = q.id === 5 && chosen.includes("comp_vision");
-      opticienPanel.style.display = hasVision ? "block" : "none";
-      if (!hasVision) {
-        opticienPoints = null;
-      }
-      opticienButtons.forEach((btn) => {
-        const pts = parseFloat(btn.dataset.points);
-        btn.classList.toggle("selected", hasVision && opticienPoints === pts);
-      });
-
-      const hasOther6 = q.id === 6 && chosen.includes("med_other");
+      const hasOther6 = q.id === "q6" && chosen.includes("med_other");
       other6Panel.style.display = hasOther6 ? "block" : "none";
       other6Input.value = other6Text;
     }
 
     function updateOptionStates(q) {
-      const chosen = selectedByQuestion[currentIndex];
+      const chosen = selectionsMap[q.id] || [];
       const buttons = Array.from(optionsList.querySelectorAll(".option-btn"));
       buttons.forEach((btn) => {
         const optId = btn.dataset.optId;
@@ -631,8 +632,9 @@
     }
 
     function renderQuestion() {
-      const q = questions[currentIndex];
-      const totalQ = questions.length;
+      rebuildActiveQuestions(activeQuestions[currentIndex] ? activeQuestions[currentIndex].id : null);
+      const q = activeQuestions[currentIndex];
+      const totalQ = activeQuestions.length;
       const pct = Math.round(((currentIndex + 1) / totalQ) * 100);
 
       stepCounter.textContent = `Vraag ${currentIndex + 1} van ${totalQ}`;
@@ -640,9 +642,9 @@
       progressFill.style.width = `${pct}%`;
 
       questionTitle.textContent = q.title;
-      selectHint.textContent = q.singleChoice
-        ? "Kies één antwoord (of klik direct op volgende vraag)."
-        : "U kunt één of meerdere opties kiezen (of klik direct op volgende vraag).";
+      selectHint.textContent = q.multiHint
+        ? "U kunt één of meerdere opties kiezen (of klik direct op volgende vraag)."
+        : "Kies één antwoord (of klik direct op volgende vraag).";
 
       optionsList.innerHTML = "";
 
@@ -662,20 +664,25 @@
         btn.appendChild(labelSpan);
 
         btn.addEventListener("click", () => {
+          const currentChosen = selectionsMap[q.id] || [];
           if (q.singleChoice) {
-            const currentChosen = selectedByQuestion[currentIndex];
             if (currentChosen.length === 1 && currentChosen[0] === opt.id) {
-              selectedByQuestion[currentIndex] = [];
+              selectionsMap[q.id] = [];
             } else {
-              selectedByQuestion[currentIndex] = [opt.id];
+              selectionsMap[q.id] = [opt.id];
             }
           } else {
-            const idx = selectedByQuestion[currentIndex].indexOf(opt.id);
+            const idx = currentChosen.indexOf(opt.id);
             if (idx > -1) {
-              selectedByQuestion[currentIndex].splice(idx, 1);
+              currentChosen.splice(idx, 1);
             } else {
-              selectedByQuestion[currentIndex].push(opt.id);
+              currentChosen.push(opt.id);
             }
+            selectionsMap[q.id] = currentChosen;
+          }
+
+          if (q.id === "q5") {
+            rebuildActiveQuestions("q5");
           }
           updateOptionStates(q);
         });
@@ -689,13 +696,6 @@
       backBtn.style.display = currentIndex > 0 ? "block" : "none";
     }
 
-    opticienButtons.forEach((btn) => {
-      btn.addEventListener("click", () => {
-        opticienPoints = parseFloat(btn.dataset.points);
-        opticienButtons.forEach((b) => b.classList.toggle("selected", b === btn));
-      });
-    });
-
     other4Input.addEventListener("input", (e) => {
       other4Text = e.target.value;
     });
@@ -705,7 +705,8 @@
     });
 
     nextBtn.addEventListener("click", () => {
-      if (currentIndex < questions.length - 1) {
+      rebuildActiveQuestions(activeQuestions[currentIndex].id);
+      if (currentIndex < activeQuestions.length - 1) {
         currentIndex++;
         renderQuestion();
         window.scrollTo({ top: 0, behavior: "smooth" });
@@ -715,6 +716,7 @@
     });
 
     backBtn.addEventListener("click", () => {
+      rebuildActiveQuestions(activeQuestions[currentIndex].id);
       if (currentIndex > 0) {
         currentIndex--;
         renderQuestion();
@@ -722,27 +724,29 @@
       }
     });
 
-    function calculateQuestionPoints(qIndex) {
-      const q = questions[qIndex];
-      const chosenIds = selectedByQuestion[qIndex];
+    function calculateTotalPoints() {
       let sum = 0;
 
-      chosenIds.forEach((id) => {
-        const found = q.options.find((o) => o.id === id);
-        if (found) {
-          sum += found.points;
+      baseQuestions.forEach((q) => {
+        if (q.id === "q5b") {
+          const hasVision = (selectionsMap["q5"] || []).includes("comp_vision");
+          if (!hasVision) return;
         }
-      });
 
-      if (q.id === 5 && chosenIds.includes("comp_vision") && opticienPoints !== null) {
-        sum += opticienPoints;
-      }
+        const chosenIds = selectionsMap[q.id] || [];
+        chosenIds.forEach((id) => {
+          const found = q.options.find((o) => o.id === id);
+          if (found) {
+            sum += found.points;
+          }
+        });
+      });
 
       return sum;
     }
 
     function showResult() {
-      const totaal = questions.reduce((acc, _, idx) => acc + calculateQuestionPoints(idx), 0);
+      const totaal = calculateTotalPoints();
       const score = ((totaal / 25) * 11 + 1.2) * 10;
 
       let uitkomst = "laag";
@@ -767,17 +771,10 @@
     }
 
     restartBtn.addEventListener("click", () => {
-      currentIndex = 0;
-      selectedByQuestion = questions.map(() => []);
-      other4Text = "";
-      other6Text = "";
-      opticienPoints = null;
-      other4Input.value = "";
-      other6Input.value = "";
-
+      resetState();
       resultScreen.style.display = "none";
-      quizScreen.style.display = "block";
-      renderQuestion();
+      quizScreen.style.display = "none";
+      introScreen.style.display = "block";
       window.scrollTo({ top: 0, behavior: "smooth" });
     });
   </script>
