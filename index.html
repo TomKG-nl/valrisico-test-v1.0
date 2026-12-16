@@ -5,15 +5,18 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Valrisico test</title>
   <style>
+    /* Vervang deze kleurencodes door de exacte huisstijlkleuren van Fysio de Hofstraat indien gewenst */
     :root {
-      --purple-top: #4c1d95;
-      --purple-mid: #6d28d9;
-      --purple-low: #7c3aed;
-      --aqua: #06b6d4;
+      --bg-top: #0f4c81;
+      --bg-mid: #1d6fa5;
+      --bg-low: #1f7a6d;
+      --bg-bottom: #2a9d8f;
       --ink: #0f172a;
       --muted: #475569;
-      --surface: rgba(255, 255, 255, 0.97);
+      --surface: rgba(255, 255, 255, 0.98);
       --border: #cbd5e1;
+      --accent-primary: #0f4c81;
+      --accent-secondary: #1f7a6d;
     }
 
     * {
@@ -24,21 +27,21 @@
 
     html {
       min-height: 100%;
-      background: linear-gradient(180deg, var(--purple-top) 0%, var(--purple-mid) 44%, var(--purple-low) 68%, var(--aqua) 100%);
+      background: linear-gradient(180deg, var(--bg-top) 0%, var(--bg-mid) 45%, var(--bg-low) 75%, var(--bg-bottom) 100%);
       background-attachment: fixed;
     }
 
     body {
       min-height: 100vh;
       font-family: 'Segoe UI', system-ui, -apple-system, Arial, sans-serif;
-      background: linear-gradient(180deg, var(--purple-top) 0%, var(--purple-mid) 44%, var(--purple-low) 68%, var(--aqua) 100%);
+      background: linear-gradient(180deg, var(--bg-top) 0%, var(--bg-mid) 45%, var(--bg-low) 75%, var(--bg-bottom) 100%);
       background-attachment: fixed;
       color: var(--ink);
       display: flex;
       flex-direction: column;
       align-items: center;
       justify-content: flex-start;
-      padding: 32px 16px 56px;
+      padding: 28px 16px 56px;
     }
 
     .page-wrapper {
@@ -47,6 +50,26 @@
       display: flex;
       flex-direction: column;
       gap: 20px;
+    }
+
+    .brand-header {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      padding: 6px 8px;
+      animation: fadeSlide 0.3s ease;
+    }
+
+    .logo-card {
+      background: rgba(255, 255, 255, 0.96);
+      border-radius: 20px;
+      padding: 14px 22px;
+      box-shadow: 0 12px 30px rgba(15, 23, 42, 0.24);
+      border: 1px solid rgba(255, 255, 255, 0.75);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      max-width: 100%;
     }
 
     .card {
@@ -84,8 +107,8 @@
 
     .badge {
       display: inline-block;
-      background: linear-gradient(90deg, rgba(109, 40, 217, 0.14), rgba(6, 182, 212, 0.18));
-      color: var(--purple-top);
+      background: linear-gradient(90deg, rgba(15, 76, 129, 0.14), rgba(31, 122, 109, 0.18));
+      color: var(--accent-primary);
       font-weight: 700;
       font-size: 0.95rem;
       padding: 7px 14px;
@@ -110,7 +133,7 @@
 
     .info-box {
       background: #f8fafc;
-      border-left: 5px solid var(--purple-mid);
+      border-left: 5px solid var(--accent-primary);
       border-radius: 14px;
       padding: 16px 18px;
       margin-bottom: 26px;
@@ -144,7 +167,7 @@
     .progress-fill {
       height: 100%;
       width: 0%;
-      background: linear-gradient(90deg, var(--purple-mid), var(--aqua));
+      background: linear-gradient(90deg, var(--accent-primary), var(--accent-secondary));
       border-radius: 999px;
       transition: width 0.4s cubic-bezier(0.22, 1, 0.36, 1);
     }
@@ -190,21 +213,21 @@
     }
 
     .option-btn:hover {
-      border-color: var(--purple-mid);
-      background: #faf5ff;
+      border-color: var(--accent-primary);
+      background: #f0f9ff;
       transform: translateY(-2px);
-      box-shadow: 0 8px 20px rgba(109, 40, 217, 0.12);
+      box-shadow: 0 8px 20px rgba(15, 76, 129, 0.12);
     }
 
     .option-btn:focus-visible {
-      outline: 3px solid var(--aqua);
+      outline: 3px solid var(--accent-secondary);
       outline-offset: 2px;
     }
 
     .option-btn.selected {
-      border-color: var(--purple-top);
-      background: linear-gradient(135deg, rgba(109, 40, 217, 0.11), rgba(6, 182, 212, 0.15));
-      box-shadow: 0 8px 22px rgba(109, 40, 217, 0.18);
+      border-color: var(--accent-primary);
+      background: linear-gradient(135deg, rgba(15, 76, 129, 0.1), rgba(31, 122, 109, 0.14));
+      box-shadow: 0 8px 22px rgba(15, 76, 129, 0.16);
     }
 
     .check-box {
@@ -228,8 +251,8 @@
     }
 
     .option-btn.selected .check-box {
-      background: linear-gradient(135deg, var(--purple-mid), var(--aqua));
-      border-color: var(--purple-top);
+      background: linear-gradient(135deg, var(--accent-primary), var(--accent-secondary));
+      border-color: var(--accent-primary);
     }
 
     .extra-panel {
@@ -263,8 +286,8 @@
 
     .text-input:focus {
       outline: none;
-      border-color: var(--purple-mid);
-      box-shadow: 0 0 0 3px rgba(109, 40, 217, 0.16);
+      border-color: var(--accent-primary);
+      box-shadow: 0 0 0 3px rgba(15, 76, 129, 0.16);
     }
 
     .nav-actions {
@@ -280,17 +303,17 @@
       font-size: 1.25rem;
       font-weight: 700;
       color: #ffffff;
-      background: linear-gradient(90deg, var(--purple-top), var(--purple-mid));
+      background: linear-gradient(90deg, var(--accent-primary), var(--accent-secondary));
       border: none;
       border-radius: 16px;
       cursor: pointer;
-      box-shadow: 0 10px 24px rgba(76, 29, 149, 0.3);
+      box-shadow: 0 10px 24px rgba(15, 76, 129, 0.28);
       transition: transform 0.16s ease, filter 0.16s ease;
     }
 
     .primary-btn:hover {
       transform: translateY(-2px);
-      filter: brightness(1.07);
+      filter: brightness(1.06);
     }
 
     .primary-btn:active {
@@ -360,6 +383,14 @@
       border: 3px solid #ef4444;
     }
 
+    .site-footer {
+      margin-top: 12px;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      padding: 8px;
+    }
+
     @media (max-width: 480px) {
       .card {
         padding: 24px 18px;
@@ -371,11 +402,31 @@
         font-size: 1.12rem;
         gap: 12px;
       }
+
+      .logo-card {
+        padding: 12px 16px;
+      }
     }
   </style>
 </head>
 <body>
   <div class="page-wrapper">
+    <!-- Logo bovenaan: Fysiotherapie De Hofstraat Aalten -->
+    <header class="brand-header" aria-label="Fysiotherapie De Hofstraat Aalten">
+      <div class="logo-card">
+        <svg width="310" height="58" viewBox="0 0 310 58" role="img" aria-label="Fysiotherapie De Hofstraat Aalten">
+          <rect x="2" y="4" width="50" height="50" rx="12" fill="#0f4c81" />
+          <path d="M27 15V43M13 29H41" stroke="#ffffff" stroke-width="5" stroke-linecap="round" />
+          <text x="64" y="25" font-family="Segoe UI, Arial, sans-serif" font-size="16" font-weight="800" fill="#0f172a">
+            Fysiotherapie De Hofstraat
+          </text>
+          <text x="64" y="44" font-family="Segoe UI, Arial, sans-serif" font-size="13" font-weight="600" fill="#1f7a6d">
+            Aalten
+          </text>
+        </svg>
+      </div>
+    </header>
+
     <!-- Voorpagina -->
     <section class="card" id="intro-screen">
       <span class="badge">Vragenlijst</span>
@@ -433,6 +484,24 @@
       <div class="result-badge" id="result-badge">laag</div>
       <button type="button" class="primary-btn" id="restart-btn">Opnieuw invullen</button>
     </section>
+
+    <!-- Logo onderin: Schaersvoorde Aalten -->
+    <footer class="site-footer" aria-label="Schaersvoorde Aalten">
+      <div class="logo-card">
+        <svg width="260" height="52" viewBox="0 0 260 52" role="img" aria-label="Schaersvoorde Aalten">
+          <rect x="2" y="4" width="44" height="44" rx="11" fill="#1f7a6d" />
+          <text x="11" y="33" font-family="Georgia, serif" font-size="22" font-weight="700" fill="#ffffff">
+            ae
+          </text>
+          <text x="58" y="23" font-family="Segoe UI, Arial, sans-serif" font-size="16" font-weight="800" fill="#0f172a">
+            Schaersvoorde
+          </text>
+          <text x="58" y="41" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" font-weight="600" fill="#475569">
+            Aalten
+          </text>
+        </svg>
+      </div>
+    </footer>
   </div>
 
   <script>
