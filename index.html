@@ -1,0 +1,785 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Valrisico Vragenlijst</title>
+  <style>
+    :root {
+      --purple: #6d28d9;
+      --purple-deep: #4c1d95;
+      --aqua: #06b6d4;
+      --aqua-bright: #22d3ee;
+      --ink: #0f172a;
+      --muted: #475569;
+      --surface: rgba(255, 255, 255, 0.97);
+      --border: #cbd5e1;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      min-height: 100%;
+      background: linear-gradient(180deg, var(--purple-deep) 0%, var(--purple) 45%, var(--aqua) 100%);
+      background-attachment: fixed;
+    }
+
+    body {
+      min-height: 100vh;
+      font-family: 'Segoe UI', system-ui, -apple-system, Arial, sans-serif;
+      background: linear-gradient(180deg, var(--purple-deep) 0%, var(--purple) 45%, var(--aqua) 100%);
+      background-attachment: fixed;
+      color: var(--ink);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: flex-start;
+      padding: 32px 16px 56px;
+    }
+
+    .page-wrapper {
+      width: 100%;
+      max-width: 680px;
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+
+    .card {
+      width: 100%;
+      max-width: 100%;
+      background: var(--surface);
+      border-radius: 26px;
+      padding: 34px 26px;
+      box-shadow: 0 24px 60px rgba(15, 23, 42, 0.28);
+      border: 1px solid rgba(255, 255, 255, 0.65);
+      animation: cardEnter 0.38s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    @keyframes cardEnter {
+      from {
+        opacity: 0;
+        transform: translateY(16px) scale(0.99);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+      }
+    }
+
+    @keyframes fadeSlide {
+      from {
+        opacity: 0;
+        transform: translateY(10px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .badge {
+      display: inline-block;
+      background: linear-gradient(90deg, rgba(109, 40, 217, 0.12), rgba(6, 182, 212, 0.16));
+      color: var(--purple-deep);
+      font-weight: 700;
+      font-size: 0.95rem;
+      padding: 7px 14px;
+      border-radius: 999px;
+      margin-bottom: 16px;
+      letter-spacing: 0.2px;
+    }
+
+    h1.intro-title {
+      font-size: clamp(1.75rem, 5vw, 2.3rem);
+      line-height: 1.22;
+      color: var(--ink);
+      margin-bottom: 16px;
+    }
+
+    .intro-text {
+      font-size: 1.18rem;
+      line-height: 1.6;
+      color: var(--muted);
+      margin-bottom: 16px;
+    }
+
+    .info-box {
+      background: #f8fafc;
+      border-left: 5px solid var(--purple);
+      border-radius: 14px;
+      padding: 16px 18px;
+      margin-bottom: 26px;
+      font-size: 1.08rem;
+      line-height: 1.55;
+      color: #1e293b;
+    }
+
+    /* Voortgangsbalk */
+    .progress-wrapper {
+      margin-bottom: 24px;
+    }
+
+    .progress-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 1.05rem;
+      font-weight: 700;
+      color: var(--muted);
+      margin-bottom: 10px;
+    }
+
+    .progress-track {
+      width: 100%;
+      height: 12px;
+      background: #e2e8f0;
+      border-radius: 999px;
+      overflow: hidden;
+    }
+
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, var(--purple), var(--aqua));
+      border-radius: 999px;
+      transition: width 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .question-heading {
+      font-size: clamp(1.45rem, 4.5vw, 1.85rem);
+      line-height: 1.32;
+      color: var(--ink);
+      margin-bottom: 8px;
+      animation: fadeSlide 0.28s ease;
+    }
+
+    .multi-hint {
+      font-size: 1.05rem;
+      color: var(--muted);
+      margin-bottom: 20px;
+      font-weight: 500;
+    }
+
+    .options-list {
+      display: flex;
+      flex-direction: column;
+      gap: 13px;
+      animation: fadeSlide 0.3s ease;
+    }
+
+    .option-btn {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      text-align: left;
+      background: #ffffff;
+      border: 2.5px solid var(--border);
+      border-radius: 18px;
+      padding: 18px 20px;
+      font-size: 1.2rem;
+      font-weight: 600;
+      line-height: 1.38;
+      color: var(--ink);
+      cursor: pointer;
+      transition: transform 0.16s ease, border-color 0.16s ease, background-color 0.16s ease, box-shadow 0.16s ease;
+    }
+
+    .option-btn:hover {
+      border-color: var(--purple);
+      background: #faf5ff;
+      transform: translateY(-2px);
+      box-shadow: 0 8px 20px rgba(109, 40, 217, 0.1);
+    }
+
+    .option-btn:focus-visible {
+      outline: 3px solid var(--aqua);
+      outline-offset: 2px;
+    }
+
+    .option-btn.selected {
+      border-color: var(--purple-deep);
+      background: linear-gradient(135deg, rgba(109, 40, 217, 0.1), rgba(6, 182, 212, 0.14));
+      box-shadow: 0 8px 22px rgba(109, 40, 217, 0.16);
+    }
+
+    .check-box {
+      flex-shrink: 0;
+      width: 28px;
+      height: 28px;
+      border-radius: 8px;
+      border: 2.5px solid #94a3b8;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.05rem;
+      font-weight: 800;
+      color: #ffffff;
+      background: #ffffff;
+      transition: all 0.16s ease;
+    }
+
+    .option-btn.selected .check-box {
+      background: linear-gradient(135deg, var(--purple), var(--aqua));
+      border-color: var(--purple-deep);
+    }
+
+    /* Extra blokken voor 'wat anders' en opticien (5B) */
+    .extra-panel {
+      margin-top: 18px;
+      padding: 20px;
+      border-radius: 18px;
+      background: #f8fafc;
+      border: 2px solid #cbd5e1;
+      animation: fadeSlide 0.25s ease;
+    }
+
+    .extra-panel label {
+      display: block;
+      font-size: 1.15rem;
+      font-weight: 700;
+      color: var(--ink);
+      margin-bottom: 12px;
+      line-height: 1.4;
+    }
+
+    .text-input {
+      width: 100%;
+      padding: 15px 16px;
+      font-size: 1.15rem;
+      border: 2px solid #94a3b8;
+      border-radius: 12px;
+      background: #ffffff;
+      color: var(--ink);
+      font-family: inherit;
+    }
+
+    .text-input:focus {
+      outline: none;
+      border-color: var(--purple);
+      box-shadow: 0 0 0 3px rgba(109, 40, 217, 0.15);
+    }
+
+    .sub-options {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .sub-option-btn {
+      width: 100%;
+      text-align: left;
+      padding: 15px 18px;
+      font-size: 1.12rem;
+      font-weight: 600;
+      border-radius: 14px;
+      border: 2px solid #cbd5e1;
+      background: #ffffff;
+      color: var(--ink);
+      cursor: pointer;
+      transition: all 0.16s ease;
+    }
+
+    .sub-option-btn:hover {
+      border-color: var(--aqua);
+      background: #ecfeff;
+    }
+
+    .sub-option-btn.selected {
+      border-color: var(--purple-deep);
+      background: rgba(6, 182, 212, 0.16);
+    }
+
+    /* Navigatieknoppen */
+    .nav-actions {
+      margin-top: 28px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .primary-btn {
+      width: 100%;
+      padding: 18px 24px;
+      font-size: 1.25rem;
+      font-weight: 700;
+      color: #ffffff;
+      background: linear-gradient(90deg, var(--purple-deep), var(--purple));
+      border: none;
+      border-radius: 16px;
+      cursor: pointer;
+      box-shadow: 0 10px 24px rgba(76, 29, 149, 0.28);
+      transition: transform 0.16s ease, filter 0.16s ease;
+    }
+
+    .primary-btn:hover {
+      transform: translateY(-2px);
+      filter: brightness(1.06);
+    }
+
+    .primary-btn:active {
+      transform: scale(0.99);
+    }
+
+    .secondary-btn {
+      width: 100%;
+      padding: 15px 20px;
+      font-size: 1.12rem;
+      font-weight: 700;
+      color: #334155;
+      background: #f1f5f9;
+      border: 2px solid #cbd5e1;
+      border-radius: 14px;
+      cursor: pointer;
+      transition: background-color 0.16s ease;
+    }
+
+    .secondary-btn:hover {
+      background: #e2e8f0;
+    }
+
+    /* Resultaatscherm: mobiel-veilig en strak gecentreerd */
+    .result-screen {
+      text-align: center;
+      padding: 12px 4px;
+      animation: cardEnter 0.35s ease;
+    }
+
+    .result-intro {
+      font-size: 1.2rem;
+      color: var(--muted);
+      font-weight: 600;
+    }
+
+    .result-badge {
+      display: block;
+      width: 100%;
+      max-width: 100%;
+      margin: 24px auto 30px;
+      padding: 26px 14px;
+      border-radius: 22px;
+      font-size: clamp(1.7rem, 8.2vw, 3.3rem);
+      font-weight: 900;
+      text-transform: lowercase;
+      letter-spacing: 0.5px;
+      line-height: 1.15;
+      overflow-wrap: anywhere;
+      word-break: break-word;
+    }
+
+    .result-laag {
+      background: #dcfce7;
+      color: #166534;
+      border: 3px solid #22c55e;
+    }
+
+    .result-middelmatig {
+      background: #fef3c7;
+      color: #92400e;
+      border: 3px solid #f59e0b;
+    }
+
+    .result-hoger {
+      background: #fee2e2;
+      color: #991b1b;
+      border: 3px solid #ef4444;
+    }
+
+    @media (max-width: 480px) {
+      .card {
+        padding: 24px 18px;
+        border-radius: 20px;
+      }
+
+      .option-btn {
+        padding: 16px;
+        font-size: 1.12rem;
+        gap: 12px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="page-wrapper">
+    <!-- Introductiepagina -->
+    <section class="card" id="intro-screen">
+      <span class="badge">Valrisico Check</span>
+      <h1 class="intro-title">Over deze vragenlijst</h1>
+      <p class="intro-text">
+        Met deze korte vragenlijst krijgt u inzicht in uw algemene valrisico op basis van leeftijd,
+        eventuele eerdere valpartijen, klachten en medicatiegebruik.
+      </p>
+      <div class="info-box">
+        <strong>Zo werkt het:</strong> U kunt per vraag één of meerdere antwoorden aanklikken.
+        Klik daarna op <strong>Volgende vraag</strong> om verder te gaan. Aan het einde ziet u uw uitkomst.
+      </div>
+      <button type="button" class="primary-btn" id="start-btn">Start vragenlijst</button>
+    </section>
+
+    <!-- Vragenlijstscherm -->
+    <section class="card" id="quiz-screen" style="display: none;">
+      <div class="progress-wrapper">
+        <div class="progress-header">
+          <span id="step-counter">Vraag 1 van 6</span>
+          <span id="percent-label">17%</span>
+        </div>
+        <div class="progress-track">
+          <div class="progress-fill" id="progress-fill"></div>
+        </div>
+      </div>
+
+      <h2 class="question-heading" id="question-title"></h2>
+      <p class="multi-hint">U kunt één of meerdere opties kiezen.</p>
+
+      <div class="options-list" id="options-list"></div>
+
+      <!-- Typvak voor 'wat anders' bij vraag 4 -->
+      <div class="extra-panel" id="other4-panel" style="display: none;">
+        <label for="other4-input">Wat voor andere blessure of situatie betreft het?</label>
+        <input type="text" id="other4-input" class="text-input" placeholder="Typ hier uw antwoord..." />
+      </div>
+
+      <!-- Vervolgvraag 5B bij slechtziendheid (vraag 5) -->
+      <div class="extra-panel" id="opticien-panel" style="display: none;">
+        <label>Hoe lang geleden bent u bij de opticien geweest?</label>
+        <div class="sub-options" id="opticien-options">
+          <button type="button" class="sub-option-btn" data-points="1">Minder dan 6 maanden geleden</button>
+          <button type="button" class="sub-option-btn" data-points="1.5">Ongeveer één jaar</button>
+          <button type="button" class="sub-option-btn" data-points="2">Ongeveer twee jaar</button>
+          <button type="button" class="sub-option-btn" data-points="3">Meer dan twee jaar</button>
+        </div>
+      </div>
+
+      <!-- Typvak voor andere medicatie bij vraag 6 -->
+      <div class="extra-panel" id="other6-panel" style="display: none;">
+        <label for="other6-input">Welke andere soort medicatie gebruikt u?</label>
+        <input type="text" id="other6-input" class="text-input" placeholder="Typ hier uw medicatie..." />
+      </div>
+
+      <div class="nav-actions">
+        <button type="button" class="primary-btn" id="next-btn">Volgende vraag →</button>
+        <button type="button" class="secondary-btn" id="back-btn">← Vorige vraag</button>
+      </div>
+    </section>
+
+    <!-- Resultaatscherm -->
+    <section class="card result-screen" id="result-screen" style="display: none;">
+      <p class="result-intro">Uw uitkomst op basis van deze vragenlijst is:</p>
+      <div class="result-badge" id="result-badge">laag</div>
+      <button type="button" class="primary-btn" id="restart-btn">Vragenlijst opnieuw invullen</button>
+    </section>
+  </div>
+
+  <script>
+    const questions = [
+      {
+        id: 1,
+        title: "Hoe oud bent u?",
+        options: [
+          { id: "age_younger", label: "Jonger dan 55 jaar", points: 0 },
+          { id: "age_55_64", label: "55 t/m 64 jaar", points: 1 },
+          { id: "age_65_74", label: "65 t/m 74 jaar", points: 2 },
+          { id: "age_75_84", label: "75 t/m 84 jaar", points: 4 },
+          { id: "age_85_plus", label: "85 jaar of ouder", points: 6 }
+        ]
+      },
+      {
+        id: 2,
+        title: "Hoeveel maanden terug bent u ongeveer gevallen?",
+        options: [
+          { id: "never_fell_m", label: "Ik ben nog nooit gevallen", points: 0 },
+          { id: "m_1_3", label: "1 tot 3 maanden geleden", points: 3 },
+          { id: "m_4_6", label: "4 tot 6 maanden geleden", points: 2 },
+          { id: "m_7_12", label: "7 tot 12 maanden geleden", points: 2 },
+          { id: "m_12_plus", label: "Meer dan 12 maanden geleden", points: 1 }
+        ]
+      },
+      {
+        id: 3,
+        title: "Hoe vaak bent u in de afgelopen 12 maanden gevallen?",
+        options: [
+          { id: "f_0", label: "0 keer (niet gevallen)", points: 0 },
+          { id: "f_1", label: "1 keer", points: 1.2 },
+          { id: "f_2", label: "2 keer", points: 2.4 },
+          { id: "f_3_plus", label: "3 keer of vaker", points: 4.8 }
+        ]
+      },
+      {
+        id: 4,
+        title: "Heeft u aan de val nog blessures overgehouden?",
+        options: [
+          { id: "inj_never", label: "Ik ben nog nooit gevallen", points: 0 },
+          { id: "inj_none", label: "Ik ben wel gevallen, maar heb geen blessures opgelopen", points: 0 },
+          { id: "inj_bruise", label: "Ik heb wat gekneusd", points: 1.5 },
+          { id: "inj_broken", label: "Ik heb wat gebroken", points: 3 },
+          { id: "inj_brain", label: "Ik heb een hersenletsel of iets soortgelijks opgelopen", points: 6 },
+          { id: "inj_other", label: "Wat anders", points: 2.5, isOther4: true }
+        ]
+      },
+      {
+        id: 5,
+        title: "Heeft u nog langdurige klachten?",
+        options: [
+          { id: "comp_vision", label: "Slechtziendheid (bril/lenzen)", points: 0, isVision: true },
+          { id: "comp_hearing", label: "Gehoorproblemen", points: 1.5 },
+          { id: "comp_balance", label: "Evenwichtsproblemen", points: 4.5 },
+          { id: "comp_fatigue", label: "Chronische vermoeidheid", points: 3 },
+          { id: "comp_pain", label: "Chronische pijn", points: 1.5 },
+          { id: "comp_joints", label: "Gewrichtsproblemen", points: 2.5 },
+          { id: "comp_nerve", label: "Zenuw- en/of spierziektes", points: 4.5 }
+        ]
+      },
+      {
+        id: 6,
+        title: "Neemt u medicatie?",
+        options: [
+          { id: "med_none", label: "Nee, ik neem geen medicatie", points: 0 },
+          { id: "med_allergy", label: "Ik neem allergietabletten", points: 1 },
+          { id: "med_sleep", label: "Ik neem slaap- en/of kalmeringsmiddelen", points: 2 },
+          { id: "med_antidep", label: "Ik neem antidepressiva en/of antipsychotica", points: 3 },
+          { id: "med_blood", label: "Ik neem bloedverdunners", points: 2 },
+          { id: "med_epilepsy", label: "Ik neem anti-epileptica medicatie", points: 3 },
+          { id: "med_other", label: "Een andere soort medicatie", points: 2, isOther6: true }
+        ]
+      }
+    ];
+
+    let currentIndex = 0;
+    // Per vraag een array met geselecteerde optie-ID's (meerdere keuzes mogelijk)
+    let selectedByQuestion = questions.map(() => []);
+    let other4Text = "";
+    let other6Text = "";
+    let opticienPoints = null;
+
+    const introScreen = document.getElementById("intro-screen");
+    const quizScreen = document.getElementById("quiz-screen");
+    const resultScreen = document.getElementById("result-screen");
+
+    const startBtn = document.getElementById("start-btn");
+    const stepCounter = document.getElementById("step-counter");
+    const percentLabel = document.getElementById("percent-label");
+    const progressFill = document.getElementById("progress-fill");
+    const questionTitle = document.getElementById("question-title");
+    const optionsList = document.getElementById("options-list");
+
+    const other4Panel = document.getElementById("other4-panel");
+    const other4Input = document.getElementById("other4-input");
+    const opticienPanel = document.getElementById("opticien-panel");
+    const opticienButtons = Array.from(document.querySelectorAll(".sub-option-btn"));
+    const other6Panel = document.getElementById("other6-panel");
+    const other6Input = document.getElementById("other6-input");
+
+    const nextBtn = document.getElementById("next-btn");
+    const backBtn = document.getElementById("back-btn");
+    const resultBadge = document.getElementById("result-badge");
+    const restartBtn = document.getElementById("restart-btn");
+
+    startBtn.addEventListener("click", () => {
+      introScreen.style.display = "none";
+      quizScreen.style.display = "block";
+      currentIndex = 0;
+      renderQuestion();
+    });
+
+    function syncExtraPanels(q) {
+      const chosen = selectedByQuestion[currentIndex];
+
+      // Vraag 4 'wat anders'
+      const hasOther4 = q.id === 4 && chosen.includes("inj_other");
+      other4Panel.style.display = hasOther4 ? "block" : "none";
+      other4Input.value = other4Text;
+
+      // Vraag 5 slechtziendheid -> opticien vraag 5B
+      const hasVision = q.id === 5 && chosen.includes("comp_vision");
+      opticienPanel.style.display = hasVision ? "block" : "none";
+      if (!hasVision) {
+        opticienPoints = null;
+      }
+      opticienButtons.forEach((btn) => {
+        const pts = parseFloat(btn.dataset.points);
+        btn.classList.toggle("selected", hasVision && opticienPoints === pts);
+      });
+
+      // Vraag 6 'andere soort medicatie'
+      const hasOther6 = q.id === 6 && chosen.includes("med_other");
+      other6Panel.style.display = hasOther6 ? "block" : "none";
+      other6Input.value = other6Text;
+    }
+
+    function renderQuestion() {
+      const q = questions[currentIndex];
+      const totalQ = questions.length;
+      const pct = Math.round(((currentIndex + 1) / totalQ) * 100);
+
+      stepCounter.textContent = `Vraag ${currentIndex + 1} van ${totalQ}`;
+      percentLabel.textContent = `${pct}%`;
+      progressFill.style.width = `${pct}%`;
+
+      questionTitle.textContent = q.title;
+      optionsList.innerHTML = "";
+
+      const chosen = selectedByQuestion[currentIndex];
+
+      q.options.forEach((opt) => {
+        const isSelected = chosen.includes(opt.id);
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = `option-btn${isSelected ? " selected" : ""}`;
+
+        const box = document.createElement("span");
+        box.className = "check-box";
+        box.textContent = isSelected ? "✓" : "";
+
+        const labelSpan = document.createElement("span");
+        labelSpan.textContent = opt.label;
+
+        btn.appendChild(box);
+        btn.appendChild(labelSpan);
+
+        btn.addEventListener("click", () => {
+          const idx = selectedByQuestion[currentIndex].indexOf(opt.id);
+          if (idx > -1) {
+            selectedByQuestion[currentIndex].splice(idx, 1);
+            btn.classList.remove("selected");
+            box.textContent = "";
+          } else {
+            selectedByQuestion[currentIndex].push(opt.id);
+            btn.classList.add("selected");
+            box.textContent = "✓";
+          }
+          syncExtraPanels(q);
+        });
+
+        optionsList.appendChild(btn);
+      });
+
+      syncExtraPanels(q);
+
+      nextBtn.textContent = currentIndex === totalQ - 1 ? "Bekijk resultaat" : "Volgende vraag →";
+      backBtn.style.display = currentIndex > 0 ? "block" : "none";
+    }
+
+    opticienButtons.forEach((btn) => {
+      btn.addEventListener("click", () => {
+        opticienPoints = parseFloat(btn.dataset.points);
+        opticienButtons.forEach((b) => b.classList.toggle("selected", b === btn));
+      });
+    });
+
+    other4Input.addEventListener("input", (e) => {
+      other4Text = e.target.value;
+    });
+
+    other6Input.addEventListener("input", (e) => {
+      other6Text = e.target.value;
+    });
+
+    nextBtn.addEventListener("click", () => {
+      const q = questions[currentIndex];
+      const chosen = selectedByQuestion[currentIndex];
+
+      if (chosen.length === 0) {
+        alert("Kies minimaal één optie voordat u naar de volgende vraag gaat.");
+        return;
+      }
+
+      if (q.id === 4 && chosen.includes("inj_other") && other4Input.value.trim() === "") {
+        alert("Vul alstublieft in wat voor andere blessure of situatie het betreft.");
+        other4Input.focus();
+        return;
+      }
+
+      if (q.id === 5 && chosen.includes("comp_vision") && opticienPoints === null) {
+        alert("Kies hoe lang geleden u bij de opticien bent geweest.");
+        return;
+      }
+
+      if (q.id === 6 && chosen.includes("med_other") && other6Input.value.trim() === "") {
+        alert("Vul alstublieft in welke andere soort medicatie u gebruikt.");
+        other6Input.focus();
+        return;
+      }
+
+      if (currentIndex < questions.length - 1) {
+        currentIndex++;
+        renderQuestion();
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      } else {
+        showResult();
+      }
+    });
+
+    backBtn.addEventListener("click", () => {
+      if (currentIndex > 0) {
+        currentIndex--;
+        renderQuestion();
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      }
+    });
+
+    function calculateQuestionPoints(qIndex) {
+      const q = questions[qIndex];
+      const chosenIds = selectedByQuestion[qIndex];
+      let sum = 0;
+
+      chosenIds.forEach((id) => {
+        const found = q.options.find((o) => o.id === id);
+        if (found) {
+          sum += found.points;
+        }
+      });
+
+      if (q.id === 5 && chosenIds.includes("comp_vision") && opticienPoints !== null) {
+        sum += opticienPoints;
+      }
+
+      return sum;
+    }
+
+    function showResult() {
+      const totaal = questions.reduce((acc, _, idx) => acc + calculateQuestionPoints(idx), 0);
+      const score = ((totaal / 25) * 11 + 1.2) * 10;
+
+      let uitkomst = "laag";
+      let klasse = "result-laag";
+
+      if (score < 40) {
+        uitkomst = "laag";
+        klasse = "result-laag";
+      } else if (score < 70) {
+        uitkomst = "middelmatig";
+        klasse = "result-middelmatig";
+      } else {
+        uitkomst = "hoger";
+        klasse = "result-hoger";
+      }
+
+      quizScreen.style.display = "none";
+      resultScreen.style.display = "block";
+      resultBadge.textContent = uitkomst;
+      resultBadge.className = `result-badge ${klasse}`;
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    restartBtn.addEventListener("click", () => {
+      currentIndex = 0;
+      selectedByQuestion = questions.map(() => []);
+      other4Text = "";
+      other6Text = "";
+      opticienPoints = null;
+      other4Input.value = "";
+      other6Input.value = "";
+
+      resultScreen.style.display = "none";
+      quizScreen.style.display = "block";
+      renderQuestion();
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    });
+  </script>
+</body>
+</html>
