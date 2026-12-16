@@ -5,18 +5,15 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Valrisico test</title>
   <style>
-    /* Vervang deze kleurencodes door de exacte huisstijlkleuren van Fysio de Hofstraat indien gewenst */
     :root {
-      --bg-top: #0f4c81;
-      --bg-mid: #1d6fa5;
-      --bg-low: #1f7a6d;
-      --bg-bottom: #2a9d8f;
+      --hof-blue-dark: #0077b6;
+      --hof-blue: #0096c7;
+      --hof-orange: #f47c20;
+      --hof-orange-deep: #d96209;
       --ink: #0f172a;
       --muted: #475569;
       --surface: rgba(255, 255, 255, 0.98);
       --border: #cbd5e1;
-      --accent-primary: #0f4c81;
-      --accent-secondary: #1f7a6d;
     }
 
     * {
@@ -27,14 +24,14 @@
 
     html {
       min-height: 100%;
-      background: linear-gradient(180deg, var(--bg-top) 0%, var(--bg-mid) 45%, var(--bg-low) 75%, var(--bg-bottom) 100%);
+      background: linear-gradient(180deg, var(--hof-blue-dark) 0%, var(--hof-blue) 48%, #e67e22 82%, var(--hof-orange) 100%);
       background-attachment: fixed;
     }
 
     body {
       min-height: 100vh;
       font-family: 'Segoe UI', system-ui, -apple-system, Arial, sans-serif;
-      background: linear-gradient(180deg, var(--bg-top) 0%, var(--bg-mid) 45%, var(--bg-low) 75%, var(--bg-bottom) 100%);
+      background: linear-gradient(180deg, var(--hof-blue-dark) 0%, var(--hof-blue) 48%, #e67e22 82%, var(--hof-orange) 100%);
       background-attachment: fixed;
       color: var(--ink);
       display: flex;
@@ -56,20 +53,26 @@
       display: flex;
       justify-content: center;
       align-items: center;
-      padding: 6px 8px;
+      padding: 4px 8px;
       animation: fadeSlide 0.3s ease;
     }
 
     .logo-card {
-      background: rgba(255, 255, 255, 0.96);
+      background: rgba(255, 255, 255, 0.98);
       border-radius: 20px;
       padding: 14px 22px;
       box-shadow: 0 12px 30px rgba(15, 23, 42, 0.24);
-      border: 1px solid rgba(255, 255, 255, 0.75);
+      border: 1px solid rgba(255, 255, 255, 0.8);
       display: flex;
       align-items: center;
       justify-content: center;
       max-width: 100%;
+    }
+
+    .logo-card svg {
+      max-width: 100%;
+      height: auto;
+      display: block;
     }
 
     .card {
@@ -78,8 +81,8 @@
       background: var(--surface);
       border-radius: 26px;
       padding: 34px 26px;
-      box-shadow: 0 24px 60px rgba(15, 23, 42, 0.3);
-      border: 1px solid rgba(255, 255, 255, 0.65);
+      box-shadow: 0 24px 60px rgba(15, 23, 42, 0.28);
+      border: 1px solid rgba(255, 255, 255, 0.7);
       animation: cardEnter 0.38s cubic-bezier(0.22, 1, 0.36, 1);
     }
 
@@ -107,8 +110,8 @@
 
     .badge {
       display: inline-block;
-      background: linear-gradient(90deg, rgba(15, 76, 129, 0.14), rgba(31, 122, 109, 0.18));
-      color: var(--accent-primary);
+      background: rgba(244, 124, 32, 0.14);
+      color: var(--hof-orange-deep);
       font-weight: 700;
       font-size: 0.95rem;
       padding: 7px 14px;
@@ -133,7 +136,7 @@
 
     .info-box {
       background: #f8fafc;
-      border-left: 5px solid var(--accent-primary);
+      border-left: 5px solid var(--hof-blue);
       border-radius: 14px;
       padding: 16px 18px;
       margin-bottom: 26px;
@@ -167,7 +170,7 @@
     .progress-fill {
       height: 100%;
       width: 0%;
-      background: linear-gradient(90deg, var(--accent-primary), var(--accent-secondary));
+      background: linear-gradient(90deg, var(--hof-blue), var(--hof-orange));
       border-radius: 999px;
       transition: width 0.4s cubic-bezier(0.22, 1, 0.36, 1);
     }
@@ -213,21 +216,21 @@
     }
 
     .option-btn:hover {
-      border-color: var(--accent-primary);
+      border-color: var(--hof-blue);
       background: #f0f9ff;
       transform: translateY(-2px);
-      box-shadow: 0 8px 20px rgba(15, 76, 129, 0.12);
+      box-shadow: 0 8px 20px rgba(0, 119, 182, 0.12);
     }
 
     .option-btn:focus-visible {
-      outline: 3px solid var(--accent-secondary);
+      outline: 3px solid var(--hof-orange);
       outline-offset: 2px;
     }
 
     .option-btn.selected {
-      border-color: var(--accent-primary);
-      background: linear-gradient(135deg, rgba(15, 76, 129, 0.1), rgba(31, 122, 109, 0.14));
-      box-shadow: 0 8px 22px rgba(15, 76, 129, 0.16);
+      border-color: var(--hof-blue-dark);
+      background: linear-gradient(135deg, rgba(0, 150, 199, 0.12), rgba(244, 124, 32, 0.12));
+      box-shadow: 0 8px 22px rgba(0, 119, 182, 0.16);
     }
 
     .check-box {
@@ -251,8 +254,8 @@
     }
 
     .option-btn.selected .check-box {
-      background: linear-gradient(135deg, var(--accent-primary), var(--accent-secondary));
-      border-color: var(--accent-primary);
+      background: linear-gradient(135deg, var(--hof-blue-dark), var(--hof-orange));
+      border-color: var(--hof-blue-dark);
     }
 
     .extra-panel {
@@ -286,8 +289,8 @@
 
     .text-input:focus {
       outline: none;
-      border-color: var(--accent-primary);
-      box-shadow: 0 0 0 3px rgba(15, 76, 129, 0.16);
+      border-color: var(--hof-blue);
+      box-shadow: 0 0 0 3px rgba(0, 150, 199, 0.16);
     }
 
     .nav-actions {
@@ -303,17 +306,17 @@
       font-size: 1.25rem;
       font-weight: 700;
       color: #ffffff;
-      background: linear-gradient(90deg, var(--accent-primary), var(--accent-secondary));
+      background: linear-gradient(90deg, var(--hof-orange), var(--hof-orange-deep));
       border: none;
       border-radius: 16px;
       cursor: pointer;
-      box-shadow: 0 10px 24px rgba(15, 76, 129, 0.28);
+      box-shadow: 0 10px 24px rgba(217, 98, 9, 0.28);
       transition: transform 0.16s ease, filter 0.16s ease;
     }
 
     .primary-btn:hover {
       transform: translateY(-2px);
-      filter: brightness(1.06);
+      filter: brightness(1.05);
     }
 
     .primary-btn:active {
@@ -325,16 +328,16 @@
       padding: 15px 20px;
       font-size: 1.12rem;
       font-weight: 700;
-      color: #334155;
-      background: #f1f5f9;
-      border: 2px solid #cbd5e1;
+      color: var(--hof-blue-dark);
+      background: #f0f9ff;
+      border: 2px solid #bae6fd;
       border-radius: 14px;
       cursor: pointer;
       transition: background-color 0.16s ease;
     }
 
     .secondary-btn:hover {
-      background: #e2e8f0;
+      background: #e0f2fe;
     }
 
     .result-screen {
@@ -384,11 +387,11 @@
     }
 
     .site-footer {
-      margin-top: 12px;
+      margin-top: 10px;
       display: flex;
       justify-content: center;
       align-items: center;
-      padding: 8px;
+      padding: 6px;
     }
 
     @media (max-width: 480px) {
@@ -411,17 +414,23 @@
 </head>
 <body>
   <div class="page-wrapper">
-    <!-- Logo bovenaan: Fysiotherapie De Hofstraat Aalten -->
-    <header class="brand-header" aria-label="Fysiotherapie De Hofstraat Aalten">
+    <!-- Logo bovenaan: Fysiotherapie de Hofstraat -->
+    <header class="brand-header">
       <div class="logo-card">
-        <svg width="310" height="58" viewBox="0 0 310 58" role="img" aria-label="Fysiotherapie De Hofstraat Aalten">
-          <rect x="2" y="4" width="50" height="50" rx="12" fill="#0f4c81" />
-          <path d="M27 15V43M13 29H41" stroke="#ffffff" stroke-width="5" stroke-linecap="round" />
-          <text x="64" y="25" font-family="Segoe UI, Arial, sans-serif" font-size="16" font-weight="800" fill="#0f172a">
-            Fysiotherapie De Hofstraat
+        <svg width="340" height="68" viewBox="0 0 340 68" role="img" aria-label="Fysiotherapie de Hofstraat Aalten">
+          <!-- Blauwe en oranje vloeiende boog uit het logo -->
+          <path d="M26 8 C12 18, 12 48, 28 60 C19 46, 20 22, 32 10 Z" fill="#0096c7" />
+          <path d="M35 12 C48 20, 48 44, 30 56 C41 42, 41 24, 32 14 Z" fill="#f47c20" />
+          <circle cx="28" cy="34" r="4.5" fill="#0077b6" />
+
+          <text x="56" y="27" font-family="Segoe UI, Arial, sans-serif" font-size="17" font-weight="800" fill="#0077b6">
+            Fysiotherapie de Hofstraat
           </text>
-          <text x="64" y="44" font-family="Segoe UI, Arial, sans-serif" font-size="13" font-weight="600" fill="#1f7a6d">
-            Aalten
+          <text x="56" y="45" font-family="Georgia, 'Times New Roman', serif" font-style="italic" font-size="12.5" fill="#f47c20">
+            Uw klacht, onze zorg
+          </text>
+          <text x="56" y="61" font-family="Segoe UI, Arial, sans-serif" font-size="11.5" font-weight="600" fill="#475569">
+            Hofstraat · Aalten
           </text>
         </svg>
       </div>
@@ -485,19 +494,22 @@
       <button type="button" class="primary-btn" id="restart-btn">Opnieuw invullen</button>
     </section>
 
-    <!-- Logo onderin: Schaersvoorde Aalten -->
-    <footer class="site-footer" aria-label="Schaersvoorde Aalten">
+    <!-- Alleen het logo van Schaersvoorde onderaan -->
+    <footer class="site-footer">
       <div class="logo-card">
-        <svg width="260" height="52" viewBox="0 0 260 52" role="img" aria-label="Schaersvoorde Aalten">
-          <rect x="2" y="4" width="44" height="44" rx="11" fill="#1f7a6d" />
-          <text x="11" y="33" font-family="Georgia, serif" font-size="22" font-weight="700" fill="#ffffff">
-            ae
+        <svg width="250" height="64" viewBox="0 0 250 64" role="img" aria-label="Schaersvoorde">
+          <!-- Bovenste roze en onderste groene boog -->
+          <path d="M104 12 A20 20 0 0 1 132 12" fill="none" stroke="#e11d74" stroke-width="4.5" stroke-linecap="round" />
+          <path d="M104 52 A20 20 0 0 0 132 52" fill="none" stroke="#8cc63f" stroke-width="4.5" stroke-linecap="round" />
+          <text x="16" y="40" font-family="Georgia, 'Times New Roman', serif" font-size="25" font-weight="700" fill="#1d4ed8">
+            Sch
           </text>
-          <text x="58" y="23" font-family="Segoe UI, Arial, sans-serif" font-size="16" font-weight="800" fill="#0f172a">
-            Schaersvoorde
+          <circle cx="118" cy="32" r="14" fill="#1e3a8a" />
+          <text x="109" y="37" font-family="Georgia, 'Times New Roman', serif" font-size="16" font-weight="700" fill="#ffffff">
+            æ
           </text>
-          <text x="58" y="41" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" font-weight="600" fill="#475569">
-            Aalten
+          <text x="134" y="40" font-family="Georgia, 'Times New Roman', serif" font-size="25" font-weight="700" fill="#1d4ed8">
+            rsvoorde
           </text>
         </svg>
       </div>
